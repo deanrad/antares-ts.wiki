@@ -41,7 +41,11 @@ So we've defined the challenge the rest of this article will explore.
 
 > the time-logging service should be an Agent that works on my behalf, to submit invoices to clients per their requirements, without complicating my process of submitting hours
 
-The way we will do this is to set up a billing pipeline that is **reactive** to the hours sent, and which has pluggable **renderers** that we can use to fulfill a particular client's requirements. We'll also add a particular requirement, which any good architecture ought to provide, which is that the operational characteristics ought to be changable - in other words, it should be easy to add features like rate-limiting, burst detection, retry with exponential backoff, etc... Tall enough order? Let's get started!
+The way we will do this is to set up a billing pipeline that is **reactive** to the hours sent, and which has pluggable **renderers** that we can use to fulfill a particular client's requirements. We'll also add a particular requirement, which any good architecture ought to provide, which is that the operational characteristics ought to be changeable. In other words, it should be easy to:
+ - prioritize or resequence renderers
+ - add features like rate-limiting, burst detection, retry with exponential backoff, etc...
+
+With minimal changes to the code or its architecture. Tall enough order? Let's get started!
 
 # Quick Definitions (Don't Skip!)
 
