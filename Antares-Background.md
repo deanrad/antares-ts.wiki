@@ -85,7 +85,21 @@ const save = (timeLogEntry) => {
       .then(() => enqueue(timeLogEntry))  #  30.0 ms
 }
 ```
-Crystal clear now? One more definition to go, and it's a good one.
+There is also the [Observable]() form of Reactivity, which may look different superficially, but is just as **Reactive** as with Promises.
+
+```js
+# This is reactive code - each step 'calls' the next step
+const save = (timeLogEntry) => {
+   concat(
+      save(timeLogEntry),
+      enqueue(timeLogEntry)
+  )
+}
+```
+
+Antares will use the Observable style for reasons explained in a later post, but you don't need to fully understand it now, just be able to recognize it when you see it again.
+
+Crystal clear? One last definition to go, and it's a good one. [Nah, skip it](#refactoring-toward-agency)
 
 ## Renderer - Permanent changes to the world
 
