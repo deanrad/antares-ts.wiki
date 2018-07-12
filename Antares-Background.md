@@ -43,7 +43,7 @@ The way we will do this is to set up a billing pipeline that is **reactive** to 
 
 # Quick Definitions (Don't Skip!)
 
-Or [skip]() if you're like me. But first: **Reactive**, and **Renderer**; lets define these terms.
+Or [skip](#refactoring-toward-agency) if you're like me. But first: **Reactive**, and **Renderer**; lets define these terms.
 
 **Reactive** - This is a principle behind React, and a general principle of business and life. If I give you a task to do for me, I can either hover over you until it's completed, or I can give you the task, and possibly give you a way to notify me, and react to that notification.
 
