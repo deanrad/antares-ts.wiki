@@ -80,7 +80,7 @@ Promise based code *is* **Reactive**, however. The `Promise` is an object that w
 
 ```js
 // This is reactive code - each step 'reacts' to the previous one
-const save = (timeLogEntry) => {
+const saveTime = (timeLogEntry) => {
    validate(timeLogEntry)
       .then(() => save(timeLogEntry))
       .then(() => enqueue(timeLogEntry))
@@ -92,7 +92,7 @@ There is also the [Observable](https://github.com/tc39/proposal-observable) form
 
 ```js
 // Uses RxJS operators to create a combined process which happens sequentially
-const save = (timeLogEntry) => {
+const saveTime = (timeLogEntry) => {
    concat(
       save(timeLogEntry),
       enqueue(timeLogEntry)
@@ -140,7 +140,7 @@ other. What happens if the db save fails? Failures in `save!` can prevent the qu
 
 Secondly: We are not operationally changable- we have a hard-coded sequentiality between our renderings. The save method will be changing all the time if the business changes its mind on what is to happen, and in what order.
 
-Third: The submitter of hours will always wait for the sum of the runtimes of all the code before they get a response from calling this `save` function. Is this always necessary? Even if we've never once lost a write to the database- could we tell them "You're all set" sooner? Could we add batching, rate-limiting, or retry logic easy-peasy?
+Third: The submitter of hours will always wait for the sum of the runtimes of all the code before they get a response from calling this `saveTime` function. Is this always necessary? Even if we've never once lost a write to the database- could we tell them "You're all set" sooner? Could we add batching, rate-limiting, or retry logic easy-peasy?
 
 OK, Enough talking about the problem. Time to envision a solution. One in which your helpful Agent can take care of all processing tasks for you, and you can react to your agent when they notify you that the work has been completed. Something that looks like this:
 
