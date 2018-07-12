@@ -51,7 +51,7 @@ With minimal changes to the code or its architecture. Tall enough order? Let's g
 
 Or [skip](#refactoring-toward-agency) if you're like me. But first: **Reactive**, and **Renderer**; lets define these terms.
 
-**Reactive** - This is a principle behind React, and a general principle of business and life. If I give you a task to do for me, I can either hover over you until it's completed, or I can give you the task, and possibly give you a way to notify me, and react to that notification.
+**Reactive** - This is a principle behind React, and a general principle of business and life. If I give you a task to do for me, I can either hover over you until it's completed, or I can give you the task, and give you a way to notify me, and I'll react to that notification.
 
 Let's understand **Reactive** by refactoring some code that is **Imperative** to a Reactive style.
 
@@ -68,11 +68,9 @@ end
 ```
 Though simple to write and read, code like this operates very naively. Picture the following scenario:
 
-> You're at a restaurant, and your waitstaff brings your order to the kitchen counter. Then proceeds to not leave the counter until your food is ready. And the restaurant says the solution to this is to have more wait staff!
+> You're at a restaurant, and your waitstaff brings your order to the kitchen counter. The waitstaff proceeds to stay at the counter, not taking other food or drink orders - until your food is ready!
 
-Imperative systems necessarily hit problems of scale. The waitstaff could instead check periodically, or even better, the kitchen can holla back (call back), or use a system to notify the waitstaff the order is ready.
-
-It is precisely by moving to Reactive that entire classes of resource problems go away.
+Imperative systems necessarily hit problems of scale. It is precisely by moving to being Reactive that entire classes of resource problems go away.
 
 ## Promises - One Form of Reactivity
 
@@ -100,9 +98,9 @@ const saveTime = (timeLogEntry) => {
 }
 ```
 
-The general idea of the Observable style is that each rendering process is: represented by a variable, can be canceled, and can react to multiple notifications over time, as opposed to a single reacting to a Promise.
+The general idea of the Observable style is that each rendering process is: represented by a variable, can be canceled, and can react to multiple notifications over time. It's also easy to mix and match them, or adjust their operational (error-handling or timing) characteristics.
 
-Antares will use the Observable style for reasons explained in a later post, but you don't need to fully understand it now, just be able to recognize it when you see it again.
+Antares will use the Observable style for reasons explained more later, but you don't need to fully understand it now, just be able to recognize it when you see it again.
 
 Crystal clear? One last definition to go, and it's a good one. [Nah, skip it](#refactoring-toward-agency)
 
@@ -110,23 +108,23 @@ Crystal clear? One last definition to go, and it's a good one. [Nah, skip it](#r
 
 What does it mean to render something? There's the rendering of fat into soap. You may have also heard of an artists' rendering of a subject - a painting, or a statue in their likeness.
 
-What it means to render is: to make a change to the world which you **can not take back**. There's no undo button on renderings. You can only create a new rendering. Think accounting.
+What it means to render is: to make a change to the world which you **can not take back**. There's no undo button on renderings. You can only create a new rendering. Think ledger entries in accounting.
 
-> Accountants don't use erasers
+> Accountants don't use erasers.
 
-Technically, these changes are called *"side-effects"*, created by things called *impure* functions. And we know that in React you do a `render` to update the UI. But there are more things that fit the concept of rendering: writing to a database, sending an email, putting something on a queue... In fact, when we consider these other ways, we may ask if changing the DOM is even in the same category as writing to a database? 
+Technically speaking, we know that in React you do a `render` to update the UI. But are there more things that fit the concept of rendering? Writing to a database, sending an email, putting something on a queue these are all changes which we can't take back, and are often async or take a while to come back. In fact, when we consider these other ways to render (dictionary definition), we may ask if mutating the DOM is even in the same category as writing to a database? 
 
-To see that it is - let's conduct this thought experiment: Your site is a clothing site. In the description of a shirt, there is some language that is offensive to overweight people. Now - at what moment do you have a PR problem? When the data goes into the client-side Redux store inside the browser's memory, invisible ? Or when it gets painted to the DOM??
+It is. To verify that, let's conduct this thought experiment: Your site is a clothing site. In the description of a shirt, an employee inserted some language that is offensive to overweight people. At what moment do you have a Publicity problem? When the data goes into the client-side Redux store inside the browser's memory, invisible? Or when it gets painted to the DOM??
 
 *Q.E.D.*
 
-Writing to the DOM is a rendering. Writing to a queue or database or email is a rendering, and calling a webhook or other API is a rendering. You can't take back the fact that you did these things.
+I think you'll agree that writing to the DOM is a rendering. Writing to a queue or database or email is also a rendering, and calling a webhook or other API is a rendering. You can't take back the fact that you did these things.
 
 # Refactoring toward Agency
-Now, looking at the code we have, what's strange about it?
+Getting back to our **Reactive** code, what's still sub-optimal about it, per our Architectural standards?
 
 ```js
-const save = (timeLogEntry) => {
+const saveTime = (timeLogEntry) => {
    validate(timeLogEntry)
       .then(() => save(timeLogEntry))
       .then(() => enqueue(timeLogEntry))
@@ -134,18 +132,18 @@ const save = (timeLogEntry) => {
 ```
 
 First: We are not meeting our requirements of decoupling renderers from each other; failures in one can affect the
-other. What happens if the db save fails? Failures in `save!` can prevent the queue from being written - is this desirable?
+other. What happens if the db save fails? Those failures will prevent the queue from being written - is this desirable? Isn't it up to the business which is more important?
 
-Secondly: We are not operationally changable- we have a hard-coded sequentiality between our renderings. The save method will be changing all the time if the business changes its mind on what is to happen, and in what order.
+Secondly: We are not free to change our codes operational behavior- we have hard-coded a sequentiality between our renderings. The save method will be changing all the time if the business changes its mind on what is to happen, and in what order, or if we add new renderings. We need this change to be located far away from our `saveTime` endpoint.
 
-Third: The submitter of hours will always wait for the sum of the runtimes of all the code before they get a response from calling this `saveTime` function. Is this always necessary? Even if we've never once lost a write to the database- could we tell them "You're all set" sooner? Could we add batching, rate-limiting, or retry logic easy-peasy?
+Third: The submitter of hours will always wait for the sum of the run-times of all the code before they get a response from calling this function. Is this always necessary? If we've never once lost a write to the database- could we tell them "You're all set" sooner? Could we add batching, rate-limiting, or retry logic easy-peasy?
 
-OK, Enough talking about the problem. Time to envision a solution. One in which your helpful Agent can take care of all processing tasks for you, and you can react to your agent when they notify you that the work has been completed. Something that looks like this:
+OK, we've ripped this simple code to shreds. Now it's time to envision a solution. One in which your helpful Agent can take care of all processing tasks for you, and you can react to your agent when they notify you that the work has been completed. Something that looks like this:
 
 ```js
 // Assume we had a helpful agent to abstract away all these
 // back-office processes of rendering for us. If only!
-const save = timeLogEntry => {
+const saveTime = timeLogEntry => {
     let result = agent.process(timeLogEntry)
 
     result.completed.then(() => {
