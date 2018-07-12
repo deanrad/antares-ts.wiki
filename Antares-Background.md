@@ -81,9 +81,9 @@ Promise based code *is* **Reactive**, however. The `Promise` is an object that w
 ```js
 // This is reactive code - each step 'reacts' to the previous one
 const save = (timeLogEntry) => {
-   validate(timeLogEntry)                 #   1.5 ms
-      .then(() => save(timeLogEntry))     # 125.0 ms
-      .then(() => enqueue(timeLogEntry))  #  30.0 ms
+   validate(timeLogEntry)
+      .then(() => save(timeLogEntry))
+      .then(() => enqueue(timeLogEntry))
 }
 ```
 
@@ -129,9 +129,9 @@ Now, looking at the code we have, what's strange about it?
 
 ```js
 const save = (timeLogEntry) => {
-   validate(timeLogEntry)                 #   1.5 ms
-      .then(() => save(timeLogEntry))     # 125.0 ms
-      .then(() => enqueue(timeLogEntry))  #  30.0 ms
+   validate(timeLogEntry)
+      .then(() => save(timeLogEntry))
+      .then(() => enqueue(timeLogEntry))
 }
 ```
 
