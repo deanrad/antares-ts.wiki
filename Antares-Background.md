@@ -106,7 +106,7 @@ Antares will use the Observable style for reasons explained in a later post, but
 
 Crystal clear? One last definition to go, and it's a good one. [Nah, skip it](#refactoring-toward-agency)
 
-## Renderer - Permanent changes to the world
+## The Renderer - Making Permanent Changes to the World
 
 What does it mean to render something? There's the rendering of fat into soap. You may have also heard of an artists' rendering of a subject - a painting, or a statue in their likeness.
 
