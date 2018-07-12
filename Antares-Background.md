@@ -79,7 +79,7 @@ It is precisely by moving to Reactive that entire classes of resource problems g
 Promise based code *is* **Reactive**, however. The `Promise` is an object that will notify us (by calling a function handed into `then`) when the process is done.
 
 ```js
-// This is reactive code - each step 'reacts' to the previous
+// This is reactive code - each step 'reacts' to the previous one
 const save = (timeLogEntry) => {
    validate(timeLogEntry)                 #   1.5 ms
       .then(() => save(timeLogEntry))     # 125.0 ms
@@ -88,7 +88,7 @@ const save = (timeLogEntry) => {
 ```
 
 ## Observables - A More Composable Reactivity
-There is also the [Observable]() form of Reactivity, which may look different superficially, but is just as **Reactive** as with Promises.
+There is also the [Observable](https://github.com/tc39/proposal-observable) form of Reactivity, which may look different superficially, but is just as **Reactive** as with Promises.
 
 ```js
 // Uses RxJS operators to create a combined process which happens sequentially
