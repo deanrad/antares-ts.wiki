@@ -78,7 +78,7 @@ It is precisely by moving to Reactive that entire classes of resource problems g
 Promise based code *is* **Reactive**, however. The `Promise` is an object that will notify us (by calling a function handed into `then`) when the process is done.
 
 ```js
-# This is reactive code - each step 'calls' the next step
+// This is reactive code - each step 'reacts' to the previous
 const save = (timeLogEntry) => {
    validate(timeLogEntry)                 #   1.5 ms
       .then(() => save(timeLogEntry))     # 125.0 ms
@@ -88,7 +88,7 @@ const save = (timeLogEntry) => {
 There is also the [Observable]() form of Reactivity, which may look different superficially, but is just as **Reactive** as with Promises.
 
 ```js
-# This is reactive code - each step 'calls' the next step
+// Uses RxJS operators to create a combined process which happens sequentially
 const save = (timeLogEntry) => {
    concat(
       save(timeLogEntry),
@@ -103,9 +103,9 @@ Crystal clear? One last definition to go, and it's a good one. [Nah, skip it](#r
 
 ## Renderer - Permanent changes to the world
 
-What does it mean to render something? I've heard of rendering some meat (Chicago - The Jungle Upton Sinclair anyone). I've heard of an artists' rendering of a subject - a painting, or a statue. 
+What does it mean to render something? There's the rendering of fat into soap. You may have also heard of an artists' rendering of a subject - a painting, or a statue in their likeness.
 
-What it means to render is to make a change to the world which you **can not take back**. There's no undo button on renderings. You can only create a new rendering. Think accounting.
+What it means to render is: to make a change to the world which you **can not take back**. There's no undo button on renderings. You can only create a new rendering. Think accounting.
 
 > Accountants don't use erasers
 
