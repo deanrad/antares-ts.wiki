@@ -25,7 +25,7 @@ The desired qualities of a Software Architecture, for our purposes here:
 
 This is what a program, or even a full distributed system (in a [later Post]()), gets when it is built following the Antares architecture, facilitated by the open-source library [Antares Protocol](http://github.com/deanius/antares-ts).
 
-# Case Study - Time logging and Invoicing
+# Case Study - Time Logging and Invoicing
 
 Let's explore how decoupling will help a scenario with typical requirement changes:
 
@@ -51,12 +51,11 @@ Or [skip](#refactoring-toward-agency) if you're like me. But first: **Reactive**
 
 Let's understand **Reactive** by refactoring some code that is **Imperative** to a Reactive style.
 
-## Imperative - the opposite of Reactive
+## Imperative - The Opposite of **Reactive**
 This is imperative code. Each step 'hovers' waiting for completion. The validation line does stuff in memory only, takes almost no time. The next two occupy a relatively long time 'hovering' for the database to save, and a queue to be written to.
 
 ```ruby
-# This is imperative code
-# Each step 'hovers' waiting for completion
+# This is imperative code - each step 'hovers' waiting for completion of all previous
 def saveTime timeLogEntry
    validate(timeLogEntry)    #   1.5 ms
    timeLogEntry.save!        # 125.0 ms
@@ -71,9 +70,9 @@ Imperative systems necessarily hit problems of scale. The waitstaff could instea
 
 It is precisely by moving to Reactive that entire classes of resource problems go away.
 
-## Promises - reactive enough?
+## Promises - Reactive Enough?
 
-Promise based code is reactive, however. The Promise is an object that will notify us (by calling a method handed to `then`) when the process is done.
+Promise based code *is* **Reactive**, however. The `Promise` is an object that will notify us (by calling a function handed into `then`) when the process is done.
 
 ```js
 # This is reactive code - each step 'calls' the next step
@@ -117,7 +116,7 @@ const save = (timeLogEntry) => {
 First: We are not meeting our requirements of decoupling renderers from each other; failures in one can affect the
 other. What happens if the db save fails? Failures in `save!` can prevent the queue from being written - is this desirable?
 
-Secondly: We are not operationally changable- we have a hard-coded sequentiality between our renderings. The save method will be changing all the time if the business changes its mind on what is happen in what order.
+Secondly: We are not operationally changable- we have a hard-coded sequentiality between our renderings. The save method will be changing all the time if the business changes its mind on what is to happen, and in what order.
 
 Third: The client will always wait for the sum of the runtimes of all the code. Is this always necessary? Even if we've never once lost a write to the database- could we tell them "You're all set" sooner? Could we add batching, rate-limiting, or retry logic easy-peasy?
 
