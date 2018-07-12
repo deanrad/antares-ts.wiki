@@ -57,7 +57,7 @@ This is imperative code. Each step 'hovers' waiting for completion. This line do
 ```ruby
 # This is imperative code
 # Each step 'hovers' waiting for completion
-
+def saveTime timeLogEntry
    validate(timeLogEntry)    #   1.5 ms
    timeLogEntry.save!        # 125.0 ms
    queue.write(timeLogEntry) #  30.0 ms
