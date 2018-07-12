@@ -69,8 +69,7 @@ Though simple to write and read, code like this operates very naively. Picture t
 Imperative systems necessarily hit problems of scale. The waitstaff could instead check periodically, or even better, the kitchen can holla back (call back), or use a system to notify the waitstaff the order is ready.
 
 It is precisely by moving to Reactive that entire classes of resource problems go away.
-
-## Promises - Reactive Enough?
+## Promises - One Form of Reactivity
 
 Promise based code *is* **Reactive**, however. The `Promise` is an object that will notify us (by calling a function handed into `then`) when the process is done.
 
