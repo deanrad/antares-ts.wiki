@@ -2,6 +2,8 @@
 
 TL;DR Antares is a system architecture that embodies Clean Architecture principles and can help project teams tolerate greater change in requirements both business and technical.
 
+# Architecture: The Enabler of Change
+
 The art of giving business requirements is one of saying what should happen, when.
 
 The craft of development is that too, but also of creating code that satisfies those requirements.
