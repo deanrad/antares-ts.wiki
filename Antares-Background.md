@@ -51,8 +51,8 @@ Or [skip](#refactoring-toward-agency) if you're like me. But first: **Reactive**
 
 Let's understand **Reactive** by refactoring some code that is **Imperative** to a Reactive style.
 
-## Reactive - defined by example
-This is imperative code. Each step 'hovers' waiting for completion. This line does stuff in-memory only, and takes almost no time, and this one ties us up for a relatively long time 'hovering' for the database to save.
+## Imperative - the opposite of Reactive
+This is imperative code. Each step 'hovers' waiting for completion. The validation line does stuff in memory only, takes almost no time. The next two occupy a relatively long time 'hovering' for the database to save, and a queue to be written to.
 
 ```ruby
 # This is imperative code
@@ -63,20 +63,27 @@ def saveTime timeLogEntry
    queue.write(timeLogEntry) #  30.0 ms
 end
 ```
+Though simple to write and read, code like this operates very naively. Picture the following scenario:
+
+> You're at a restaurant, and your waitstaff brings your order to the kitchen counter. Then proceeds to not leave the counter until your food is ready. And the restaurant says the solution to this is to have more wait staff!
+
+Imperative systems necessarily hit problems of scale. The waitstaff could instead check periodically, or even better, the kitchen can holla back (call back), or use a system to notify the waitstaff the order is ready.
+
+It is precisely by moving to Reactive that entire classes of resource problems go away.
+
+## Promises - reactive enough?
 
 Promise based code is reactive, however. The Promise is an object that will notify us (by calling a method handed to `then`) when the process is done.
 
-```ruby
-# This is imperative code
-# Each step 'hovers' waiting for completion
+```js
+# This is reactive code - each step 'calls' the next step
 const save = (timeLogEntry) => {
    validate(timeLogEntry)                 #   1.5 ms
       .then(() => save(timeLogEntry))     # 125.0 ms
       .then(() => enqueue(timeLogEntry))  #  30.0 ms
 }
 ```
-
-Got it? The reason for this distinction, and its implications will be explained in part 2.
+Crystal clear now? One more definition to go, and it's a good one.
 
 ## Renderer - Permanent changes to the world
 
