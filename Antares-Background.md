@@ -122,8 +122,6 @@ To see that it is - let's conduct this thought experiment: Your site is a clothi
 
 Writing to the DOM is a rendering. Writing to a queue or database or email is a rendering, and calling a webhook or other API is a rendering. You can't take back the fact that you did these things.
 
-In our example there are two renderings - first, writing the record to the database, and then putting the log entry on a queue.
-
 # Refactoring toward Agency
 Now, looking at the code we have, what's strange about it?
 
