@@ -73,6 +73,7 @@ Though simple to write and read, code like this operates very naively. Picture t
 Imperative systems necessarily hit problems of scale. The waitstaff could instead check periodically, or even better, the kitchen can holla back (call back), or use a system to notify the waitstaff the order is ready.
 
 It is precisely by moving to Reactive that entire classes of resource problems go away.
+
 ## Promises - One Form of Reactivity
 
 Promise based code *is* **Reactive**, however. The `Promise` is an object that will notify us (by calling a function handed into `then`) when the process is done.
@@ -85,6 +86,8 @@ const save = (timeLogEntry) => {
       .then(() => enqueue(timeLogEntry))  #  30.0 ms
 }
 ```
+
+## Observables - A More Composable Reactivity
 There is also the [Observable]() form of Reactivity, which may look different superficially, but is just as **Reactive** as with Promises.
 
 ```js
@@ -96,6 +99,8 @@ const save = (timeLogEntry) => {
   )
 }
 ```
+
+The general idea of the Observable style is that each rendering process is: represented by a variable, can be canceled, and can react to multiple notifications over time, as opposed to a single reacting to a Promise.
 
 Antares will use the Observable style for reasons explained in a later post, but you don't need to fully understand it now, just be able to recognize it when you see it again.
 
