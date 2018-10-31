@@ -126,8 +126,8 @@ Getting back to our **Reactive** code, what's still sub-optimal about it, per ou
 ```js
 const saveTime = (timeLogEntry) => {
    validate(timeLogEntry)
-      .then(() => save(timeLogEntry))
-      .then(() => enqueue(timeLogEntry))
+      .then(() => saveToDB(timeLogEntry))
+      .then(() => addToMessageQueue(timeLogEntry))
 }
 ```
 
